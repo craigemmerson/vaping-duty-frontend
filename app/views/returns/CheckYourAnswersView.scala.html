@@ -1,0 +1,214 @@
+@*
+ * Copyright 2025 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import components._
+@import config.CurrencyFormatter
+@import services.returns.DutyCalculationService
+@import uk.gov.hmrc.govukfrontend.views.html.components._
+@import uk.gov.hmrc.vapingdutyreturns.models.returns.ReturnSummary
+@import uk.gov.hmrc.vapingdutyreturns.models.returns.AdjustmentType._
+@import viewmodels.govuk.all._
+
+@this(
+    layout: templates.Layout,
+    formHelper: FormWithCSRF,
+    govukSummaryList: GovukSummaryList,
+    govukWarningText: GovukWarningText,
+    govukButton: GovukButton,
+    h2: Heading
+)
+
+@(summary: ReturnSummary, dutyCalculationService: DutyCalculationService)(implicit request: Request[_], messages: Messages)
+
+@layout(pageTitle = titleNoForm(messages("returns.checkYourAnswers.title"))) {
+
+    <h1 class="govuk-heading-l">@messages("returns.checkYourAnswers.heading")</h1>
+
+    @* Duty Declaration Section *@
+    @summary.dutyDeclaration.map { volume =>
+        @h2(messages("returns.checkYourAnswers.dutyDeclaration.heading"))
+        
+        @govukSummaryList(SummaryList(
+            rows = Seq(
+                SummaryListRow(
+                    key = Key(content = Text(messages("returns.checkYourAnswers.dutyDeclaration.volume"))),
+                    value = Value(content = Text(messages("returns.checkYourAnswers.dutyDeclaration.volume.value", s"$volume ml"))),
+                    actions = Some(Actions(
+                        items = Seq(
+                            ActionItem(
+                                href = controllers.returns.routes.VapingProductsController.show().url,
+                                content = Text(messages("site.change")),
+                                visuallyHiddenText = Some(messages("returns.checkYourAnswers.dutyDeclaration.volume.hidden"))
+                            )
+                        )
+                    ))
+                ),
+                SummaryListRow(
+                    key = Key(content = Text(messages("returns.checkYourAnswers.dutyDeclaration.duty"))),
+                    value = Value(content = Text(CurrencyFormatter.formatCurrencyAmount(dutyCalculationService.calculateDuty(volume))))
+                )
+            )
+        ))
+    }
+
+    @* Spoilt Adjustments Section *@
+    @if(summary.spoiltAdjustments.nonEmpty) {
+        @h2(messages("returns.checkYourAnswers.spoilt.heading"))
+        
+        @govukSummaryList(SummaryList(
+            rows = summary.spoiltAdjustments.zipWithIndex.flatMap { case (adjustment, index) =>
+                Seq(
+                    SummaryListRow(
+                        key = Key(content = Text(messages("returns.checkYourAnswers.spoilt.period", index + 1))),
+                        value = Value(content = Text(messages("returns.checkYourAnswers.spoilt.period.value", adjustment.period.month, adjustment.period.year))),
+                        actions = Some(Actions(
+                            items = Seq(
+                                ActionItem(
+                                    href = controllers.returns.routes.SpoiltAdjustmentsSummaryController.show().url,
+                                    content = Text(messages("site.change")),
+                                    visuallyHiddenText = Some(messages("returns.checkYourAnswers.spoilt.hidden", index + 1))
+                                )
+                            )
+                        ))
+                    ),
+                    SummaryListRow(
+                        key = Key(content = Text(messages("returns.checkYourAnswers.spoilt.volume", index + 1))),
+                        value = Value(content = Text(messages("returns.checkYourAnswers.spoilt.volume.value", s"${adjustment.volumeMl} ml")))
+                    ),
+                    SummaryListRow(
+                        key = Key(content = Text(messages("returns.checkYourAnswers.spoilt.duty", index + 1))),
+                        value = Value(content = Text(CurrencyFormatter.formatCurrencyAmount(dutyCalculationService.calculateDuty(adjustment.volumeMl))))
+                    )
+                )
+            }
+        ))
+    }
+
+    @* Under/Over Adjustments Section *@
+    @if(summary.underOverAdjustments.nonEmpty) {
+        @h2(messages("returns.checkYourAnswers.adjustments.heading"))
+        
+        @govukSummaryList(SummaryList(
+            rows = summary.underOverAdjustments.zipWithIndex.flatMap { case (adjustment, index) =>
+                Seq(
+                    SummaryListRow(
+                        key = Key(content = Text(messages("returns.checkYourAnswers.adjustments.period", index + 1))),
+                        value = Value(content = Text(messages("returns.checkYourAnswers.adjustments.period.value", adjustment.period.month, adjustment.period.year))),
+                        actions = Some(Actions(
+                            items = Seq(
+                                ActionItem(
+                                    href = controllers.returns.routes.AdjustmentsSummaryController.show().url,
+                                    content = Text(messages("site.change")),
+                                    visuallyHiddenText = Some(messages("returns.checkYourAnswers.adjustments.hidden", index + 1))
+                                )
+                            )
+                        ))
+                    ),
+                    SummaryListRow(
+                        key = Key(content = Text(messages("returns.checkYourAnswers.adjustments.type", index + 1))),
+                        value = Value(content = Text(
+                            if(adjustment.adjustmentType == UnderDeclared) 
+                                messages("returns.checkYourAnswers.adjustments.type.under") 
+                            else 
+                                messages("returns.checkYourAnswers.adjustments.type.over")
+                        ))
+                    ),
+                    SummaryListRow(
+                        key = Key(content = Text(messages("returns.checkYourAnswers.adjustments.volume", index + 1))),
+                        value = Value(content = Text(messages("returns.checkYourAnswers.adjustments.volume.value", s"${adjustment.volumeMl} ml")))
+                    ),
+                    SummaryListRow(
+                        key = Key(content = Text(messages("returns.checkYourAnswers.adjustments.duty", index + 1))),
+                        value = Value(content = Text(CurrencyFormatter.formatCurrencyAmount(dutyCalculationService.calculateDuty(adjustment.volumeMl))))
+                    )
+                )
+            }
+        ))
+        
+        @summary.adjustmentReason.map { reason =>
+            @govukSummaryList(SummaryList(
+                rows = Seq(
+                    SummaryListRow(
+                        key = Key(content = Text(messages("returns.checkYourAnswers.adjustments.reason"))),
+                        value = Value(content = Text(reason)),
+                        actions = Some(Actions(
+                            items = Seq(
+                                ActionItem(
+                                    href = controllers.returns.routes.AdjustmentReasonController.show().url,
+                                    content = Text(messages("site.change")),
+                                    visuallyHiddenText = Some(messages("returns.checkYourAnswers.adjustments.reason.hidden"))
+                                )
+                            )
+                        ))
+                    )
+                )
+            ))
+        }
+    }
+
+    @* Duty Suspense Section *@
+    @summary.dutySuspense.map { dutySuspense =>
+        @h2(messages("returns.checkYourAnswers.dutySuspense.heading"))
+        
+        @govukSummaryList(SummaryList(
+            rows = Seq(
+                SummaryListRow(
+                    key = Key(content = Text(messages("returns.checkYourAnswers.dutySuspense.received"))),
+                    value = Value(content = Text(messages("returns.checkYourAnswers.dutySuspense.received.value", s"${dutySuspense.volumeReceivedMl} ml"))),
+                    actions = Some(Actions(
+                        items = Seq(
+                            ActionItem(
+                                href = controllers.returns.routes.DutySuspenseController.show().url,
+                                content = Text(messages("site.change")),
+                                visuallyHiddenText = Some(messages("returns.checkYourAnswers.dutySuspense.hidden"))
+                            )
+                        )
+                    ))
+                ),
+                SummaryListRow(
+                    key = Key(content = Text(messages("returns.checkYourAnswers.dutySuspense.moved"))),
+                    value = Value(content = Text(messages("returns.checkYourAnswers.dutySuspense.moved.value", s"${dutySuspense.volumeMovedMl} ml")))
+                ),
+                SummaryListRow(
+                    key = Key(content = Text(messages("returns.checkYourAnswers.dutySuspense.net"))),
+                    value = Value(content = Text(messages("returns.checkYourAnswers.dutySuspense.net.value", s"${dutySuspense.netBalance} ml")))
+                )
+            )
+        ))
+    }
+
+    @* Total Section *@
+    @h2(messages("returns.checkYourAnswers.total.heading"))
+    
+    @govukSummaryList(SummaryList(
+        rows = Seq(
+            SummaryListRow(
+                key = Key(content = Text(messages("returns.checkYourAnswers.total.duty"))),
+                value = Value(content = HtmlContent(s"""<strong>${CurrencyFormatter.formatCurrencyAmount(summary.totalDuty)}</strong>"""))
+            )
+        )
+    ))
+
+    @govukWarningText(WarningText(
+        content = Text(messages("returns.checkYourAnswers.warning"))
+    ))
+
+    @formHelper(action = controllers.returns.routes.CheckYourAnswersController.submit()) {
+        @govukButton(
+            ButtonViewModel(messages("returns.checkYourAnswers.submit"))
+        )
+    }
+}

@@ -18,6 +18,7 @@ package config
 
 trait CurrencyFormatter {
   def currencyFormat(amt: BigDecimal): String = f"£$amt%,1.2f".replace(".00","")
+  def formatCurrencyAmount(amt: BigDecimal): String = currencyFormat(amt)
 }
 
 object CurrencyFormatter extends CurrencyFormatter

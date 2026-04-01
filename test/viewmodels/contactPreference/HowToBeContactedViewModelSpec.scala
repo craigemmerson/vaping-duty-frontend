@@ -29,7 +29,8 @@ class HowToBeContactedViewModelSpec extends UnitSpec with SpecBase with TestData
 
     "content field should return a string containing the users currently subscribed email" in {
 
-      val vm = HowToBeContactedViewModel(userAnswers)
+      val factory = new HowToBeContactedViewModelFactory()
+      val vm = factory(userAnswers)
 
       val result = vm.content.toString
 
@@ -38,7 +39,8 @@ class HowToBeContactedViewModelSpec extends UnitSpec with SpecBase with TestData
 
     "content field should return a string containing the users currently subscribed postal address" in {
 
-      val vm = HowToBeContactedViewModel(userAnswersPostNoEmail)
+      val factory = new HowToBeContactedViewModelFactory()
+      val vm = factory(userAnswersPostNoEmail)
 
       val result = vm.content.toString
 
@@ -47,7 +49,8 @@ class HowToBeContactedViewModelSpec extends UnitSpec with SpecBase with TestData
 
     "email radio item should contain the correct message value when set to email" in {
 
-      val vm = HowToBeContactedViewModel(userAnswers)
+      val factory = new HowToBeContactedViewModelFactory()
+      val vm = factory(userAnswers)
 
       val result = vm.radioItems
 
@@ -57,7 +60,8 @@ class HowToBeContactedViewModelSpec extends UnitSpec with SpecBase with TestData
 
     "post radio item should contain the correct message value when set to email" in {
 
-      val vm = HowToBeContactedViewModel(userAnswers)
+      val factory = new HowToBeContactedViewModelFactory()
+      val vm = factory(userAnswers)
 
       val result = vm.radioItems
 
@@ -67,7 +71,8 @@ class HowToBeContactedViewModelSpec extends UnitSpec with SpecBase with TestData
 
     "email radio item should contain the correct message value when set to post" in {
 
-      val vm = HowToBeContactedViewModel(userAnswersPostNoEmail)
+      val factory = new HowToBeContactedViewModelFactory()
+      val vm = factory(userAnswersPostNoEmail)
 
       val result = vm.radioItems
 
@@ -76,7 +81,8 @@ class HowToBeContactedViewModelSpec extends UnitSpec with SpecBase with TestData
 
     "post radio item should contain the correct message value when set to post" in {
 
-      val vm = HowToBeContactedViewModel(userAnswersPostNoEmail)
+      val factory = new HowToBeContactedViewModelFactory()
+      val vm = factory(userAnswersPostNoEmail)
 
       val result = vm.radioItems
 

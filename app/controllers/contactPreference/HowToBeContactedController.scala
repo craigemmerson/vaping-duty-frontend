@@ -25,7 +25,7 @@ import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import services.UserAnswersService
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
-import viewmodels.contactPreference.HowToBeContactedViewModel
+import viewmodels.contactPreference.HowToBeContactedViewModelFactory
 import views.html.contactPreference.HowToBeContactedView
 
 import javax.inject.Inject
@@ -40,7 +40,8 @@ class HowToBeContactedController @Inject()(
                                             requireData: DataRequiredAction,
                                             formProvider: HowToBeContactedFormProvider,
                                             val controllerComponents: MessagesControllerComponents,
-                                            view: HowToBeContactedView
+                                            view: HowToBeContactedView,
+                                            viewModelFactory: HowToBeContactedViewModelFactory
                                           )(implicit ec: ExecutionContext) extends FrontendBaseController with I18nSupport {
 
   val form = formProvider()
@@ -50,13 +51,13 @@ class HowToBeContactedController @Inject()(
 
       request.userAnswers match {
         case Some(ua) =>
-          Future.successful(Ok(view(prepareForm(ua), HowToBeContactedViewModel(ua), mode)))
+          Future.successful(Ok(view(prepareForm(ua), viewModelFactory(ua), mode)))
         case None =>
           sessionService.createUserAnswers(UserDetails(request.enrolmentVpdId, request.userId)).map {
             case Left(error) =>
               Redirect(controllers.routes.JourneyRecoveryController.onPageLoad())
             case Right(userAnswers) =>
-              Ok(view(prepareForm(userAnswers), HowToBeContactedViewModel(userAnswers), mode))
+              Ok(view(prepareForm(userAnswers), viewModelFactory(userAnswers), mode))
           }
       }
   }
@@ -67,7 +68,7 @@ class HowToBeContactedController @Inject()(
       form.bindFromRequest().fold(
         formWithErrors =>
           Future.successful(
-            BadRequest(view(formWithErrors, HowToBeContactedViewModel(request.userAnswers), mode))
+            BadRequest(view(formWithErrors, viewModelFactory(request.userAnswers), mode))
           ),
 
         value =>

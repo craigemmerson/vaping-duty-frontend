@@ -1,0 +1,94 @@
+@*
+ * Copyright 2024 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import uk.gov.hmrc.vapingdutyreturns.forms.returns.UnderOverDeclaredFormData
+@import uk.gov.hmrc.vapingdutyreturns.models.returns.ReturnPeriod
+@import java.time.Month
+@import java.time.format.TextStyle
+@import java.util.Locale
+
+@this(
+  layout: templates.Layout,
+  formHelper: FormWithCSRF,
+  govukErrorSummary: GovukErrorSummary,
+  govukRadios: GovukRadios,
+  govukInput: GovukInput,
+  govukInsetText: GovukInsetText,
+  govukButton: GovukButton
+)
+
+@(form: Form[UnderOverDeclaredFormData], period: ReturnPeriod)(implicit request: Request[_], messages: Messages)
+
+@monthName = @{Month.of(period.month).getDisplayName(TextStyle.FULL, Locale.UK)}
+@periodText = @{s"$monthName ${period.year}"}
+
+@layout(pageTitle = title(form, messages("underOverDeclared.title"))) {
+
+  @if(form.errors.nonEmpty) {
+    @govukErrorSummary(ErrorSummaryViewModel(form))
+  }
+
+  <span class="govuk-caption-l">@messages("underOverDeclared.caption", periodText)</span>
+  <h1 class="govuk-heading-l">@messages("underOverDeclared.heading")</h1>
+
+  @govukInsetText(InsetText(
+    content = Text(messages("underOverDeclared.inset", f"${period.volumeDeclared}%,.0f"))
+  ))
+
+  @formHelper(action = controllers.returns.routes.UnderOverDeclaredController.submit()) {
+    
+    @govukRadios(
+      RadiosViewModel(
+        field = form("adjustmentType"),
+        legend = LegendViewModel(messages("underOverDeclared.legend")).withCssClass("govuk-fieldset__legend--m"),
+        items = Seq(
+          RadioItem(
+            content = Text(messages("underOverDeclared.underDeclared")),
+            value = Some("underDeclared"),
+            conditionalHtml = Some(
+              govukInput(Input(
+                id = "volume",
+                name = "volume",
+                label = Label(content = Text(messages("underOverDeclared.volume.label"))),
+                suffix = Some(PrefixOrSuffix(content = Text("ml"))),
+                hint = Some(Hint(content = Text(messages("underOverDeclared.volume.hint")))),
+                classes = "govuk-input--width-10"
+              ))
+            )
+          ),
+          RadioItem(
+            content = Text(messages("underOverDeclared.overDeclared")),
+            value = Some("overDeclared"),
+            conditionalHtml = Some(
+              govukInput(Input(
+                id = "volume",
+                name = "volume",
+                label = Label(content = Text(messages("underOverDeclared.volume.label"))),
+                suffix = Some(PrefixOrSuffix(content = Text("ml"))),
+                hint = Some(Hint(content = Text(messages("underOverDeclared.volume.hint")))),
+                classes = "govuk-input--width-10"
+              ))
+            )
+          )
+        )
+      )
+    )
+
+    @govukButton(
+      ButtonViewModel(messages("site.continue"))
+    )
+  }
+}

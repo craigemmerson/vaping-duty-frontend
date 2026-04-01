@@ -45,3 +45,52 @@ GET        /contact-preferences/contact-preference-updated                      
 
 GET        /contact-preferences/confirm-email-address                           controllers.contactPreference.SubmitEmailController.onPageLoad()
 POST       /contact-preferences/confirm-email-address                           controllers.contactPreference.SubmitEmailController.onSubmit()
+
+# Returns Journey
+GET        /returns/before-you-start                                            controllers.returns.BeforeYouStartController.show()
+GET        /returns/task-list                                                   controllers.returns.TaskListController.show()
+
+# Duty declaration
+GET        /returns/declare-question                                            controllers.returns.DeclareQuestionController.show()
+POST       /returns/declare-question                                            controllers.returns.DeclareQuestionController.submit()
+GET        /returns/vaping-products                                             controllers.returns.VapingProductsController.show()
+POST       /returns/vaping-products                                             controllers.returns.VapingProductsController.submit()
+
+# Adjustments - Spoilt
+GET        /returns/adjustments/spoilt-question                                 controllers.returns.SpoiltQuestionController.show()
+POST       /returns/adjustments/spoilt-question                                 controllers.returns.SpoiltQuestionController.submit()
+GET        /returns/adjustments/period-select-spoilt                            controllers.returns.PeriodSelectSpoiltController.show(year: Option[Int] ?= None)
+GET        /returns/adjustments/period-select-spoilt/submit                     controllers.returns.PeriodSelectSpoiltController.submit(year: Int, month: Int, volume: String)
+GET        /returns/adjustments/spoilt-adjustment                               controllers.returns.SpoiltAdjustmentController.show()
+POST       /returns/adjustments/spoilt-adjustment                               controllers.returns.SpoiltAdjustmentController.submit()
+GET        /returns/adjustments/additional-adjustments-spoilt                   controllers.returns.AdditionalAdjustmentsSpoiltController.show()
+POST       /returns/adjustments/additional-adjustments-spoilt                   controllers.returns.AdditionalAdjustmentsSpoiltController.submit()
+GET        /returns/adjustments/spoilt-adjustments-summary                      controllers.returns.SpoiltAdjustmentsSummaryController.show()
+POST       /returns/adjustments/spoilt-adjustments-summary                      controllers.returns.SpoiltAdjustmentsSummaryController.submit()
+GET        /returns/adjustments/spoilt-adjustments-summary/remove/:index        controllers.returns.SpoiltAdjustmentsSummaryController.remove(index: Int)
+
+# Adjustments - Under/Over
+GET        /returns/adjustments/adjustment-question                             controllers.returns.AdjustmentQuestionController.show()
+POST       /returns/adjustments/adjustment-question                             controllers.returns.AdjustmentQuestionController.submit()
+GET        /returns/adjustments/period-select                                   controllers.returns.PeriodSelectController.show(year: Option[Int] ?= None)
+GET        /returns/adjustments/period-select/submit                            controllers.returns.PeriodSelectController.submit(year: Int, month: Int, volume: String)
+GET        /returns/adjustments/under-over-declared                             controllers.returns.UnderOverDeclaredController.show()
+POST       /returns/adjustments/under-over-declared                             controllers.returns.UnderOverDeclaredController.submit()
+GET        /returns/adjustments/additional-adjustments                          controllers.returns.AdditionalAdjustmentsController.show()
+POST       /returns/adjustments/additional-adjustments                          controllers.returns.AdditionalAdjustmentsController.submit()
+GET        /returns/adjustments/adjustments-summary                             controllers.returns.AdjustmentsSummaryController.show()
+POST       /returns/adjustments/adjustments-summary                             controllers.returns.AdjustmentsSummaryController.submit()
+GET        /returns/adjustments/adjustments-summary/remove/:index               controllers.returns.AdjustmentsSummaryController.remove(index: Int)
+GET        /returns/adjustments/adjustment-reason                               controllers.returns.AdjustmentReasonController.show()
+POST       /returns/adjustments/adjustment-reason                               controllers.returns.AdjustmentReasonController.submit()
+
+# Duty suspense
+GET        /returns/declare-duty-suspense                                       controllers.returns.DeclareDutySuspenseController.show()
+POST       /returns/declare-duty-suspense                                       controllers.returns.DeclareDutySuspenseController.submit()
+GET        /returns/duty-suspense                                               controllers.returns.DutySuspenseController.show()
+POST       /returns/duty-suspense                                               controllers.returns.DutySuspenseController.submit()
+
+# Check and submit
+GET        /returns/check-your-answers                                          controllers.returns.CheckYourAnswersController.show()
+POST       /returns/check-your-answers                                          controllers.returns.CheckYourAnswersController.submit()
+GET        /returns/confirmation                                                controllers.returns.ConfirmationController.show()

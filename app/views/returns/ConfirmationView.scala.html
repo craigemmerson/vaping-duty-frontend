@@ -1,0 +1,89 @@
+@*
+ * Copyright 2025 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import components._
+@import config.CurrencyFormatter
+@import uk.gov.hmrc.govukfrontend.views.html.components._
+@import viewmodels.govuk.all._
+
+@this(
+    layout: templates.Layout,
+    govukPanel: GovukPanel,
+    govukInsetText: GovukInsetText,
+    govukWarningText: GovukWarningText,
+    govukButton: GovukButton,
+    h2: Heading,
+    p: Paragraph,
+    link: Link
+)
+
+@(referenceNumber: String, totalDuty: BigDecimal)(implicit request: Request[_], messages: Messages)
+
+@layout(pageTitle = titleNoForm(messages("returns.confirmation.title"))) {
+
+    @govukPanel(Panel(
+        title = Text(messages("returns.confirmation.panel.title")),
+        content = HtmlContent(s"""${messages("returns.confirmation.panel.reference")}<br><strong>$referenceNumber</strong>""")
+    ))
+
+    @if(totalDuty > 0) {
+        @govukInsetText(InsetText(
+            content = Text(messages("returns.confirmation.payment.inset", CurrencyFormatter.formatCurrencyAmount(totalDuty)))
+        ))
+
+        @govukWarningText(WarningText(
+            content = Text(messages("returns.confirmation.payment.warning"))
+        ))
+
+        @h2(messages("returns.confirmation.payment.heading"))
+
+        @p(Seq(HtmlContent(messages("returns.confirmation.payment.p1"))))
+
+        <ul class="govuk-list govuk-list--bullet">
+            <li>@link(messages("returns.confirmation.payment.link.directDebit"), "#", messages("returns.confirmation.payment.link.directDebit.opens"))</li>
+            <li>@link(messages("returns.confirmation.payment.link.bankTransfer"), "#", messages("returns.confirmation.payment.link.bankTransfer.opens"))</li>
+            <li>@link(messages("returns.confirmation.payment.link.card"), "#", messages("returns.confirmation.payment.link.card.opens"))</li>
+        </ul>
+
+    } else if(totalDuty < 0) {
+        @govukInsetText(InsetText(
+            content = Text(messages("returns.confirmation.refund.inset", CurrencyFormatter.formatCurrencyAmount(totalDuty.abs)))
+        ))
+
+        @p(Seq(HtmlContent(messages("returns.confirmation.refund.p1"))))
+
+    } else {
+        @govukInsetText(InsetText(
+            content = Text(messages("returns.confirmation.noPayment.inset"))
+        ))
+    }
+
+    @h2(messages("returns.confirmation.whatNext.heading"))
+
+    @p(Seq(HtmlContent(messages("returns.confirmation.whatNext.p1"))))
+
+    <ul class="govuk-list govuk-list--bullet">
+        <li>@link("viewReturns", messages("returns.confirmation.whatNext.link.viewReturns"), controllers.returns.routes.TaskListController.show().url, "", None)</li>
+        <li>@link(messages("returns.confirmation.whatNext.link.bta"), "#", messages("returns.confirmation.whatNext.link.bta.opens"))</li>
+    </ul>
+
+    @p(Seq(HtmlContent(s"""<a href="javascript:window.print()" class="govuk-link">${messages("returns.confirmation.print")}</a>""")))
+
+    @govukButton(
+        ButtonViewModel(messages("returns.confirmation.finish"))
+            .asLink(controllers.returns.routes.TaskListController.show().url)
+    )
+}

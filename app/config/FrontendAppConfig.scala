@@ -102,4 +102,10 @@ class FrontendAppConfig @Inject() (configuration: Configuration, servicesConfig:
     configuration.get[String]("microservice.services.email-verification-frontend.prefix")
 
   val newServiceNavigationEnabled: Boolean = configuration.get[Boolean]("play-frontend-hmrc.forceServiceNavigation")
+
+  // Returns journey constants
+  val dutyRatePer10ml: BigDecimal = BigDecimal("2.20")
+  val returnDeadlineDays: Int = 7
+  val minVolumeMl: BigDecimal = BigDecimal("0")
+  val maxPeriodsToAdjust: Int = 12
 }

@@ -32,7 +32,7 @@ import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import services.UserAnswersService
 import uk.gov.hmrc.http.UpstreamErrorResponse
-import viewmodels.contactPreference.HowToBeContactedViewModel
+import viewmodels.contactPreference.{HowToBeContactedViewModel, HowToBeContactedViewModelFactory}
 import views.html.contactPreference.HowToBeContactedView
 
 import scala.concurrent.Future
@@ -63,7 +63,8 @@ class HowToBeContactedControllerSpec extends SpecBase with MockitoSugar {
 
         val result = route(application, request).value
 
-        val vm = HowToBeContactedViewModel(emptyUserAnswers)(messages(application))
+        val factory = new HowToBeContactedViewModelFactory()
+        val vm = factory(emptyUserAnswers)(messages(application))
 
         val view = application.injector.instanceOf[HowToBeContactedView]
 
@@ -87,7 +88,8 @@ class HowToBeContactedControllerSpec extends SpecBase with MockitoSugar {
 
         val result = route(application, request).value
 
-        val vm = HowToBeContactedViewModel(userAnswersPostNoEmail)(messages(application))
+        val factory = new HowToBeContactedViewModelFactory()
+        val vm = factory(userAnswersPostNoEmail)(messages(application))
 
         val view = application.injector.instanceOf[HowToBeContactedView]
 
@@ -134,7 +136,8 @@ class HowToBeContactedControllerSpec extends SpecBase with MockitoSugar {
       running(application) {
         val request = FakeRequest(GET, howToBeContactedRoute)
 
-        val vm = HowToBeContactedViewModel(emptyUserAnswers)(messages(application))
+        val factory = new HowToBeContactedViewModelFactory()
+        val vm = factory(emptyUserAnswers)(messages(application))
 
         val view = application.injector.instanceOf[HowToBeContactedView]
 
@@ -182,7 +185,8 @@ class HowToBeContactedControllerSpec extends SpecBase with MockitoSugar {
 
         val boundForm = form.bind(Map("value" -> "invalid value"))
 
-        val vm = HowToBeContactedViewModel(emptyUserAnswers)(messages(application))
+        val factory = new HowToBeContactedViewModelFactory()
+        val vm = factory(emptyUserAnswers)(messages(application))
 
         val view = application.injector.instanceOf[HowToBeContactedView]
 

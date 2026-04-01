@@ -1,0 +1,78 @@
+@*
+ * Copyright 2024 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import uk.gov.hmrc.vapingdutyreturns.models.returns.DutySuspenseData
+
+@this(
+  layout: templates.Layout,
+  formHelper: FormWithCSRF,
+  govukErrorSummary: GovukErrorSummary,
+  govukInput: GovukInput,
+  govukButton: GovukButton
+)
+
+@(form: Form[DutySuspenseData])(implicit request: Request[_], messages: Messages)
+
+@layout(pageTitle = title(form, messages("dutySuspense.title"))) {
+
+  @if(form.errors.nonEmpty) {
+    @govukErrorSummary(ErrorSummaryViewModel(form))
+  }
+
+  <span class="govuk-caption-l">@messages("dutySuspense.caption")</span>
+  <h1 class="govuk-heading-l">@messages("dutySuspense.heading")</h1>
+
+  <p class="govuk-body">@messages("dutySuspense.p1")</p>
+
+  @formHelper(action = controllers.returns.routes.DutySuspenseController.submit()) {
+    
+    @govukInput(
+      Input(
+        id = "volumeReceivedMl",
+        name = "volumeReceivedMl",
+        label = Label(
+          content = Text(messages("dutySuspense.volumeReceived.label")),
+          classes = "govuk-label--m"
+        ),
+        hint = Some(Hint(content = Text(messages("dutySuspense.volumeReceived.hint")))),
+        suffix = Some(PrefixOrSuffix(content = Text("ml"))),
+        classes = "govuk-input--width-10",
+        value = form("volumeReceivedMl").value,
+        errorMessage = form("volumeReceivedMl").error.map(err => ErrorMessage(content = Text(messages(err.message))))
+      )
+    )
+
+    @govukInput(
+      Input(
+        id = "volumeMovedMl",
+        name = "volumeMovedMl",
+        label = Label(
+          content = Text(messages("dutySuspense.volumeMoved.label")),
+          classes = "govuk-label--m"
+        ),
+        hint = Some(Hint(content = Text(messages("dutySuspense.volumeMoved.hint")))),
+        suffix = Some(PrefixOrSuffix(content = Text("ml"))),
+        classes = "govuk-input--width-10",
+        value = form("volumeMovedMl").value,
+        errorMessage = form("volumeMovedMl").error.map(err => ErrorMessage(content = Text(messages(err.message))))
+      )
+    )
+
+    @govukButton(
+      ButtonViewModel(messages("site.continue"))
+    )
+  }
+}

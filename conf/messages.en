@@ -3,6 +3,7 @@ service.name = Vaping Products Duty
 site.back = Back
 site.remove = Remove
 site.change = Change
+site.actions = Actions
 site.no = No
 site.yes = Yes
 site.continue = Continue
@@ -116,3 +117,252 @@ contactPreference.submitEmail.youHave = You have told us to use the email addres
 contactPreference.submitEmail.youMust = You must continue to save your contact preference.
 
 emailVerificationJourney.signature = Vaping Products Duty
+
+### Returns Journey ###
+
+returns.beforeYouStart.title = Before you start
+returns.beforeYouStart.caption = Vaping Products Duty return
+returns.beforeYouStart.heading = Before you start
+returns.beforeYouStart.warning = The deadline for completing this return is 7 November 2026.
+returns.beforeYouStart.p1 = Use this service to submit your Vaping Products Duty return for 1 October 2026 to 31 October 2026.
+returns.beforeYouStart.p2 = There are tasks to complete before you can submit the return.
+returns.beforeYouStart.p3 = You will need to declare:
+returns.beforeYouStart.bullet1 = duty for all your finished vaping products that have been released for consumption in the UK
+returns.beforeYouStart.bullet2 = any spoilt vaping products
+returns.beforeYouStart.bullet3 = any under or over-declared vaping product adjustments from a previous return
+returns.beforeYouStart.bullet4 = any duty-suspended goods
+returns.beforeYouStart.p4 = After you tell us this information, we will calculate how much you owe for this period.
+returns.beforeYouStart.p5 = You cannot use this service to declare or pay VAT.
+
+returns.taskList.title = Complete your Vaping Products Duty return
+returns.taskList.caption = Return for 1 October 2026 to 31 October 2026
+returns.taskList.heading = Complete your Vaping Products Duty return
+returns.taskList.p1 = Complete all the tasks and submit this return on or before 7 November 2026.
+returns.taskList.p2 = Your answers can be changed until this return is submitted.
+
+returns.taskList.section1.heading = Declare vaping products for duty
+returns.taskList.section1.task1 = Tell us if you need to declare duty
+
+returns.taskList.section2.heading = Declare adjustments
+returns.taskList.section2.task1 = Tell us if you have any spoilt adjustments
+returns.taskList.section2.task2 = Tell us if you have any under or over-declared adjustments
+
+returns.taskList.section3.heading = Report duty suspended vaping deliveries
+returns.taskList.section3.task1 = Tell us if you have received or moved any vaping products in duty suspense
+
+returns.taskList.section4.heading = Submit return
+returns.taskList.section4.task1 = Check your answers and submit return
+returns.taskList.section4.task1.hint = All tasks must be completed before submitting
+
+returns.taskList.status.completed = Completed
+returns.taskList.status.inProgress = In progress
+returns.taskList.status.notStarted = Not started
+returns.taskList.status.cannotStart = Tasks remaining
+
+returns.declareQuestion.title = Do you need to declare vaping products for duty?
+returns.declareQuestion.caption = Declare vaping duty
+returns.declareQuestion.heading = Do you need to declare vaping products for duty?
+returns.declareQuestion.error.required = You must select Yes or No
+
+returns.vapingProducts.title = Amount of vaping products released
+returns.vapingProducts.caption = Declare vaping duty
+returns.vapingProducts.heading = Amount of vaping products released
+returns.vapingProducts.p1 = You must declare the total volume in millilitres of finished vaping products that you released for consumption this period.
+returns.vapingProducts.details.summary = What 'finished product' and 'released for consumption' mean
+returns.vapingProducts.details.p1 = Finished product means the product is contained in its final packaging for retail sale, or it has had a duty stamp applied.
+returns.vapingProducts.details.p2 = Product released for consumption means that the goods have left a tax-free warehouse to be sold or used in the UK.
+returns.vapingProducts.input.label = How much vaping products released do you need to declare?
+returns.vapingProducts.input.hint = Total millilitres of vaping liquid
+returns.vapingProducts.error.required = You must enter a number greater than zero
+returns.vapingProducts.error.greaterThanZero = You must enter a number greater than zero
+
+returns.spoiltQuestion.title = Declare spoilt products from an earlier return
+returns.spoiltQuestion.caption = Adjust a previous return
+returns.spoiltQuestion.heading = Declare spoilt products from an earlier return
+returns.spoiltQuestion.p1 = Tell us about any vaping products declared in previous returns that have become spoilt.
+returns.spoiltQuestion.details.summary = What 'spoilt products' means
+returns.spoiltQuestion.details.content = Spoilt products are duty paid products which have been returned to the warehouse for destruction, due to them not being fit for consumption.
+returns.spoiltQuestion.legend = Do you have any spoilt vaping products to declare?
+returns.spoiltQuestion.error.required = You must select Yes or No
+
+returns.periodSelectSpoilt.title = When do you need to make this adjustment for?
+returns.periodSelectSpoilt.caption = Adjust spoilt vaping products
+returns.periodSelectSpoilt.heading = When do you need to make this adjustment for?
+returns.periodSelectSpoilt.table.month = Month
+returns.periodSelectSpoilt.table.volume = Volume
+returns.periodSelectSpoilt.table.action = Action
+returns.periodSelectSpoilt.table.select = Select
+
+returns.spoiltAdjustment.title = Tell us about your spoilt vaping products
+returns.spoiltAdjustment.caption = Adjust spoilt vaping products — {0} {1}
+returns.spoiltAdjustment.heading = Tell us about your spoilt vaping products
+returns.spoiltAdjustment.input.label = How much do you need to adjust?
+returns.spoiltAdjustment.input.hint = Total millilitres of spoilt vaping products
+returns.spoiltAdjustment.error.required = You must enter a number greater than zero
+
+returns.additionalAdjustmentsSpoilt.title = Do you want to make an adjustment for another month?
+returns.additionalAdjustmentsSpoilt.caption = Adjust spoilt vaping products
+returns.additionalAdjustmentsSpoilt.heading = Do you want to make an adjustment for another month?
+returns.additionalAdjustmentsSpoilt.error.required = You must select Yes or No
+
+returns.spoiltAdjustmentsSummary.title = Spoilt adjustments summary
+returns.spoiltAdjustmentsSummary.caption = Adjust spoilt vaping products
+returns.spoiltAdjustmentsSummary.heading = Spoilt adjustments summary
+returns.spoiltAdjustmentsSummary.table.period = Period
+returns.spoiltAdjustmentsSummary.table.volume = Volume
+returns.spoiltAdjustmentsSummary.noAdjustments = No spoilt adjustments have been added.
+
+returns.adjustmentQuestion.title = Do you need to make an under or over declaration adjustment?
+returns.adjustmentQuestion.caption = Adjust a previous return
+returns.adjustmentQuestion.heading = Do you need to make an under or over declaration adjustment?
+returns.adjustmentQuestion.p1 = Tell us about any vaping products you under or over declared in previous returns.
+returns.adjustmentQuestion.details.summary = What 'under or over declared' means
+returns.adjustmentQuestion.details.content = Under declared means you declared less duty than you should have. Over declared means you declared more duty than you should have.
+returns.adjustmentQuestion.legend = Do you have any under or over declaration adjustments?
+returns.adjustmentQuestion.error.required = You must select Yes or No
+
+returns.periodSelect.title = When do you need to make this adjustment for?
+returns.periodSelect.caption = Adjust under or over declared vaping products
+returns.periodSelect.heading = When do you need to make this adjustment for?
+returns.periodSelect.table.month = Month
+returns.periodSelect.table.volume = Volume
+returns.periodSelect.table.select = Select
+
+returns.underOverDeclared.title = Tell us about your under or over declaration
+returns.underOverDeclared.caption = Adjust under or over declared vaping products — {0}
+returns.underOverDeclared.heading = Tell us about your under or over declaration
+returns.underOverDeclared.inset = You originally declared {0} ml for this period.
+returns.underOverDeclared.legend = Select which type of adjustment you need to make
+returns.underOverDeclared.underDeclared = Under declared
+returns.underOverDeclared.overDeclared = Over declared
+returns.underOverDeclared.volume.label = How much do you need to adjust?
+returns.underOverDeclared.volume.hint = Total millilitres
+returns.underOverDeclared.error.required = You must select under declared or over declared
+returns.underOverDeclared.error.volumeRequired = You must enter a volume greater than zero
+
+returns.additionalAdjustments.title = Do you want to make an adjustment for another month?
+returns.additionalAdjustments.caption = Adjust under or over declared vaping products
+returns.additionalAdjustments.heading = Do you want to make an adjustment for another month?
+returns.additionalAdjustments.legend = Do you want to make another adjustment?
+returns.additionalAdjustments.error.required = You must select Yes or No
+
+returns.adjustmentsSummary.title = Under and over declaration adjustments summary
+returns.adjustmentsSummary.caption = Adjust under or over declared vaping products
+returns.adjustmentsSummary.heading = Under and over declaration adjustments summary
+returns.adjustmentsSummary.table.period = Period
+returns.adjustmentsSummary.table.type = Type
+returns.adjustmentsSummary.table.volume = Volume
+returns.adjustmentsSummary.underDeclared = Under declared
+returns.adjustmentsSummary.overDeclared = Over declared
+returns.adjustmentsSummary.noAdjustments = No adjustments have been added.
+
+returns.adjustmentReason.title = Why are you making these adjustments?
+returns.adjustmentReason.caption = Adjust under or over declared vaping products
+returns.adjustmentReason.heading = Why are you making these adjustments?
+returns.adjustmentReason.p1 = You must tell us why you are making these adjustments to your previous returns.
+returns.adjustmentReason.p2 = For example, you might be adjusting because:
+returns.adjustmentReason.bullet1 = you made a calculation error
+returns.adjustmentReason.bullet2 = you received more information after submitting your return
+returns.adjustmentReason.bullet3 = there was a system or process error
+returns.adjustmentReason.label = Reason for adjustments
+returns.adjustmentReason.hint = Enter your reason in 500 characters or fewer
+returns.adjustmentReason.error.required = You must enter a reason for making these adjustments
+returns.adjustmentReason.error.length = Your reason must be 500 characters or fewer
+
+returns.declareDutySuspense.title = Have you received or moved any vaping products in duty suspense?
+returns.declareDutySuspense.caption = Report duty suspended vaping deliveries
+returns.declareDutySuspense.heading = Have you received or moved any vaping products in duty suspense?
+returns.declareDutySuspense.p1 = Tell us if you have received or moved any vaping products in duty suspense this period.
+returns.declareDutySuspense.details.summary = What duty suspense means
+returns.declareDutySuspense.details.content = Duty suspense allows you to move vaping products between approved warehouses without paying duty. You must report both products received into and moved out of your warehouse under duty suspense.
+returns.declareDutySuspense.legend = Have you received or moved any vaping products in duty suspense?
+returns.declareDutySuspense.error.required = You must select Yes or No
+
+returns.dutySuspense.title = Duty suspended vaping products
+returns.dutySuspense.caption = Report duty suspended vaping deliveries
+returns.dutySuspense.heading = Duty suspended vaping products
+returns.dutySuspense.p1 = Tell us the total volume of vaping products you have received into and moved out of your warehouse under duty suspense this period.
+returns.dutySuspense.volumeReceived.label = Volume received
+returns.dutySuspense.volumeReceived.hint = Total millilitres of vaping products received under duty suspense
+returns.dutySuspense.volumeReceived.error.required = You must enter the volume received or enter 0
+returns.dutySuspense.volumeMoved.label = Volume moved
+returns.dutySuspense.volumeMoved.hint = Total millilitres of vaping products moved under duty suspense
+returns.dutySuspense.volumeMoved.error.required = You must enter the volume moved or enter 0
+
+### Check Your Answers ###
+
+returns.checkYourAnswers.title = Check your answers before submitting your return
+returns.checkYourAnswers.heading = Check your answers before submitting your return
+
+returns.checkYourAnswers.dutyDeclaration.heading = Duty declaration
+returns.checkYourAnswers.dutyDeclaration.volume = Volume of vaping products released
+returns.checkYourAnswers.dutyDeclaration.volume.value = {0}
+returns.checkYourAnswers.dutyDeclaration.volume.hidden = volume of vaping products released
+returns.checkYourAnswers.dutyDeclaration.duty = Duty payable
+
+returns.checkYourAnswers.spoilt.heading = Spoilt adjustments
+returns.checkYourAnswers.spoilt.period = Period {0}
+returns.checkYourAnswers.spoilt.period.value = {0} {1}
+returns.checkYourAnswers.spoilt.hidden = spoilt adjustment {0}
+returns.checkYourAnswers.spoilt.volume = Volume {0}
+returns.checkYourAnswers.spoilt.volume.value = {0}
+returns.checkYourAnswers.spoilt.duty = Duty adjustment {0}
+
+returns.checkYourAnswers.adjustments.heading = Under and over declaration adjustments
+returns.checkYourAnswers.adjustments.period = Period {0}
+returns.checkYourAnswers.adjustments.period.value = {0} {1}
+returns.checkYourAnswers.adjustments.hidden = adjustment {0}
+returns.checkYourAnswers.adjustments.type = Type {0}
+returns.checkYourAnswers.adjustments.type.under = Under declared
+returns.checkYourAnswers.adjustments.type.over = Over declared
+returns.checkYourAnswers.adjustments.volume = Volume {0}
+returns.checkYourAnswers.adjustments.volume.value = {0}
+returns.checkYourAnswers.adjustments.duty = Duty adjustment {0}
+returns.checkYourAnswers.adjustments.reason = Reason for adjustments
+returns.checkYourAnswers.adjustments.reason.hidden = reason for adjustments
+
+returns.checkYourAnswers.dutySuspense.heading = Duty suspended deliveries
+returns.checkYourAnswers.dutySuspense.received = Volume received under duty suspense
+returns.checkYourAnswers.dutySuspense.received.value = {0}
+returns.checkYourAnswers.dutySuspense.hidden = duty suspended deliveries
+returns.checkYourAnswers.dutySuspense.moved = Volume moved under duty suspense
+returns.checkYourAnswers.dutySuspense.moved.value = {0}
+returns.checkYourAnswers.dutySuspense.net = Net balance
+returns.checkYourAnswers.dutySuspense.net.value = {0}
+
+returns.checkYourAnswers.total.heading = Total
+returns.checkYourAnswers.total.duty = Total duty payable
+
+returns.checkYourAnswers.warning = By submitting this return you are confirming that, to the best of your knowledge, the details you are providing are correct and complete.
+returns.checkYourAnswers.submit = Submit return
+
+### Confirmation ###
+
+returns.confirmation.title = Return submitted
+returns.confirmation.panel.title = Return submitted
+returns.confirmation.panel.reference = Your return reference is
+
+returns.confirmation.payment.inset = You owe {0} for this return period.
+returns.confirmation.payment.warning = You must pay the full amount by 29 December 2026.
+returns.confirmation.payment.heading = How to pay
+returns.confirmation.payment.p1 = You can pay by:
+returns.confirmation.payment.link.directDebit = setting up a Direct Debit
+returns.confirmation.payment.link.directDebit.opens = (opens in new tab)
+returns.confirmation.payment.link.bankTransfer = bank transfer
+returns.confirmation.payment.link.bankTransfer.opens = (opens in new tab)
+returns.confirmation.payment.link.card = debit or corporate credit card
+returns.confirmation.payment.link.card.opens = (opens in new tab)
+
+returns.confirmation.refund.inset = HMRC owes you {0} for this return period.
+returns.confirmation.refund.p1 = We will process your refund and contact you if we need more information.
+
+returns.confirmation.noPayment.inset = You do not owe anything for this return period.
+
+returns.confirmation.whatNext.heading = What happens next
+returns.confirmation.whatNext.p1 = You can:
+returns.confirmation.whatNext.link.viewReturns = view your submitted returns
+returns.confirmation.whatNext.link.bta = go to your Business Tax Account
+returns.confirmation.whatNext.link.bta.opens = (opens in new tab)
+
+returns.confirmation.print = Print this page
+returns.confirmation.finish = Finish

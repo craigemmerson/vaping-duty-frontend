@@ -23,9 +23,12 @@ import play.api.i18n.Messages
 import play.twirl.api.Html
 import uk.gov.hmrc.govukfrontend.views.viewmodels.radios.RadioItem
 
+import javax.inject.Inject
+
 case class HowToBeContactedViewModel(content: Html, radioItems: Seq[RadioItem])
 
-object HowToBeContactedViewModel {
+class HowToBeContactedViewModelFactory @Inject()() {
+
   def apply(ua: UserAnswers)(implicit messages: Messages): HowToBeContactedViewModel = {
     howToBeContactedViewModel(ua)
   }

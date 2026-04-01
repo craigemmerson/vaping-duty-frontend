@@ -1,0 +1,72 @@
+@*
+ * Copyright 2025 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import components._
+@import forms.returns.VapingProductsFormData
+@import uk.gov.hmrc.govukfrontend.views.html.components._
+@import viewmodels.govuk.all._
+@import viewmodels.InputWidth
+
+@this(
+    layout: templates.Layout,
+    formHelper: FormWithCSRF,
+    govukErrorSummary: GovukErrorSummary,
+    govukInput: GovukInput,
+    govukDetails: GovukDetails,
+    govukButton: GovukButton,
+    p: Paragraph
+)
+
+@(form: Form[VapingProductsFormData])(implicit request: Request[_], messages: Messages)
+
+@layout(pageTitle = title(form, messages("returns.vapingProducts.title"))) {
+
+    @if(form.errors.nonEmpty) {
+        @govukErrorSummary(ErrorSummaryViewModel(form))
+    }
+
+    <h1 class="govuk-heading-l">
+        <span class="govuk-caption-l">@messages("returns.vapingProducts.caption")</span>
+        @messages("returns.vapingProducts.heading")
+    </h1>
+
+    @p(Seq(HtmlContent(messages("returns.vapingProducts.p1"))))
+
+    @govukDetails(Details(
+        summary = Text(messages("returns.vapingProducts.details.summary")),
+        content = HtmlContent(
+            s"""<p class="govuk-body">${messages("returns.vapingProducts.details.p1")}</p>
+                <p class="govuk-body">${messages("returns.vapingProducts.details.p2")}</p>"""
+        )
+    ))
+
+    @formHelper(action = controllers.returns.routes.VapingProductsController.submit()) {
+
+        @govukInput(
+            InputViewModel(
+                field = form("volumeMl"),
+                label = LabelViewModel(messages("returns.vapingProducts.input.label")).withCssClass("govuk-label--m")
+            )
+            .withHint(HintViewModel(messages("returns.vapingProducts.input.hint")))
+            .withSuffix(PrefixOrSuffix(content = Text("ml")))
+            .withWidth(InputWidth.Fixed10)
+        )
+
+        @govukButton(
+            ButtonViewModel(messages("site.continue"))
+        )
+    }
+}

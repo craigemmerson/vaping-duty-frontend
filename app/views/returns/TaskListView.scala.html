@@ -1,0 +1,114 @@
+@*
+ * Copyright 2025 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import components._
+@import models.returns.TaskStatus
+@import models.returns.TaskStatus._
+@import uk.gov.hmrc.govukfrontend.views.html.components._
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.tasklist._
+
+@this(
+    layout: templates.Layout,
+    govukTaskList: GovukTaskList,
+    h1: Heading,
+    h2: Heading,
+    p: Paragraph
+)
+
+@(
+    declareTaskStatus: TaskStatus,
+    spoiltTaskStatus: TaskStatus,
+    adjustmentTaskStatus: TaskStatus,
+    suspenseTaskStatus: TaskStatus,
+    checkAnswersTaskStatus: TaskStatus
+)(implicit request: Request[_], messages: Messages)
+
+@layout(pageTitle = titleNoForm(messages("returns.taskList.title"))) {
+
+    <span class="govuk-caption-l">@messages("returns.taskList.caption")</span>
+    
+    @h1(messages("returns.taskList.heading"))
+
+    <p class="govuk-body-l">@messages("returns.taskList.p1")</p>
+    
+    @p(Seq(HtmlContent(messages("returns.taskList.p2"))))
+
+    @h2(messages("returns.taskList.section1.heading"))
+    @govukTaskList(TaskList(
+        idPrefix = "first-section",
+        items = Seq(
+            TaskListItem(
+                title = TaskListItemTitle(content = Text(messages("returns.taskList.section1.task1"))),
+                href = Some(controllers.returns.routes.DeclareQuestionController.show().url),
+                status = TaskListItemStatus(content = getStatusContent(declareTaskStatus))
+            )
+        )
+    ))
+
+    @h2(messages("returns.taskList.section2.heading"), classes = "govuk-!-margin-top-5")
+    @govukTaskList(TaskList(
+        idPrefix = "second-section",
+        items = Seq(
+            TaskListItem(
+                title = TaskListItemTitle(content = Text(messages("returns.taskList.section2.task1"))),
+                href = Some(controllers.returns.routes.SpoiltQuestionController.show().url),
+                status = TaskListItemStatus(content = getStatusContent(spoiltTaskStatus))
+            ),
+            TaskListItem(
+                title = TaskListItemTitle(content = Text(messages("returns.taskList.section2.task2"))),
+                href = Some(controllers.returns.routes.AdjustmentQuestionController.show().url),
+                status = TaskListItemStatus(content = getStatusContent(adjustmentTaskStatus))
+            )
+        )
+    ))
+
+    @h2(messages("returns.taskList.section3.heading"), classes = "govuk-!-margin-top-5")
+    @govukTaskList(TaskList(
+        idPrefix = "third-section",
+        items = Seq(
+            TaskListItem(
+                title = TaskListItemTitle(content = Text(messages("returns.taskList.section3.task1"))),
+                href = Some(controllers.returns.routes.DeclareDutySuspenseController.show().url),
+                status = TaskListItemStatus(content = getStatusContent(suspenseTaskStatus))
+            )
+        )
+    ))
+
+    @h2(messages("returns.taskList.section4.heading"), classes = "govuk-!-margin-top-5")
+    @govukTaskList(TaskList(
+        idPrefix = "fifth-section",
+        items = Seq(
+            TaskListItem(
+                title = TaskListItemTitle(content = Text(messages("returns.taskList.section4.task1"))),
+                hint = Some(Hint(content = Text(messages("returns.taskList.section4.task1.hint")))),
+                href = if(checkAnswersTaskStatus == NotStarted) Some(controllers.returns.routes.CheckYourAnswersController.show().url) else None,
+                status = TaskListItemStatus(
+                    content = getStatusContent(checkAnswersTaskStatus),
+                    classes = if(checkAnswersTaskStatus == CannotStart) "govuk-task-list__status--cannot-start-yet" else ""
+                )
+            )
+        )
+    ))
+}
+
+@getStatusContent(status: TaskStatus): Content = @{
+    status match {
+        case Completed => Text(messages("returns.taskList.status.completed"))
+        case InProgress => HtmlContent(Tag(content = Text(messages("returns.taskList.status.inProgress")), classes = "govuk-tag--blue").toString)
+        case NotStarted => HtmlContent(Tag(content = Text(messages("returns.taskList.status.notStarted")), classes = "govuk-tag--blue").toString)
+        case CannotStart => Text(messages("returns.taskList.status.cannotStart"))
+    }
+}
