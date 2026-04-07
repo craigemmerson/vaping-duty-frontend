@@ -35,6 +35,7 @@ import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import services.{EmailVerificationService, UserAnswersService}
 import uk.gov.hmrc.http.HttpResponse
+import utils.StartEmailVerificationJourneyHelper
 import views.html.contactPreference.EnterEmailView
 
 import scala.concurrent.Future
@@ -93,6 +94,10 @@ class EnterEmailControllerSpec extends SpecBase with MockitoSugar {
     "must redirect to the next page when valid data is submitted" in {
 
       val mockUserAnswersService = mock[UserAnswersService]
+      val mockHelper = mock[StartEmailVerificationJourneyHelper]
+
+      when(mockHelper.createRequest(any(), any())(any()))
+        .thenReturn(testEmailVerificationRequest)
 
       when(mockEmailVerificationConnector.getEmailVerification(any())(any()))
         .thenReturn(EitherT.rightT[Future, ErrorModel](testGetVerificationStatusResponse))
@@ -104,6 +109,7 @@ class EnterEmailControllerSpec extends SpecBase with MockitoSugar {
       val application =
         applicationBuilder(userAnswers = Some(emptyUserAnswers))
           .overrides(bind[UserAnswersService].toInstance(mockUserAnswersService))
+          .overrides(bind[StartEmailVerificationJourneyHelper].toInstance(mockHelper))
           .overrides(bind[EmailVerificationConnector].toInstance(mockEmailVerificationConnector))
           .overrides(
             bind[Navigator].toInstance(new FakeNavigator(onwardRoute, mockAppConfig)),
@@ -125,6 +131,10 @@ class EnterEmailControllerSpec extends SpecBase with MockitoSugar {
     "must redirect to journey recovery when receiving an error starting email verification" in {
 
       val mockUserAnswersService = mock[UserAnswersService]
+      val mockHelper = mock[StartEmailVerificationJourneyHelper]
+
+      when(mockHelper.createRequest(any(), any())(any()))
+        .thenReturn(testEmailVerificationRequest)
 
       when(mockEmailVerificationConnector.startEmailVerification(any())(any()))
         .thenReturn(Future.successful(Left(ErrorModel(INTERNAL_SERVER_ERROR, "There was a problem"))))
@@ -134,6 +144,7 @@ class EnterEmailControllerSpec extends SpecBase with MockitoSugar {
       val application =
         applicationBuilder(userAnswers = Some(emptyUserAnswers))
           .overrides(bind[UserAnswersService].toInstance(mockUserAnswersService))
+          .overrides(bind[StartEmailVerificationJourneyHelper].toInstance(mockHelper))
           .overrides(bind[EmailVerificationConnector].toInstance(mockEmailVerificationConnector))
           .overrides(
             bind[Navigator].toInstance(new FakeNavigator(onwardRoute, mockAppConfig)),

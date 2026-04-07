@@ -46,6 +46,7 @@ class EnterEmailController @Inject()(
                                       requireData: DataRequiredAction,
                                       formProvider: EnterEmailFormProvider,
                                       config: FrontendAppConfig,
+                                      emailVerificationHelper: StartEmailVerificationJourneyHelper,
                                       emailVerificationConnector: EmailVerificationConnector,
                                       emailVerificationService: EmailVerificationService,
                                       val controllerComponents: MessagesControllerComponents,
@@ -109,7 +110,7 @@ class EnterEmailController @Inject()(
   private def startEmailVerification(email: String, credId: String)
                                     (implicit hc: HeaderCarrier, messages: Messages) = {
     
-    val evRequest = StartEmailVerificationJourneyHelper(config)(messagesApi).createRequest(credId, email)
+    val evRequest = emailVerificationHelper.createRequest(credId, email)
     handoffToEmailVerification(evRequest)
   }
 
